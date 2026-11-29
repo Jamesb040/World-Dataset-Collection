@@ -1,0 +1,623 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jamesb040/World-Dataset-Collection/datasets/monsters/monsters.schema.json",
+  "title": "Monsters and Mythical Entities Dataset",
+  "description": "352 mythological, folkloric and fantastic entities. v2 of monsters_data.json: one valid document, uniform records, filterable enums. Every field is defined here; the file is standalone.",
+  "type": "object",
+  "required": [
+    "_meta",
+    "monsters"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "_meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "monsters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/monster"
+      }
+    }
+  },
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "schema_version",
+        "dataset_version",
+        "generated_on",
+        "record_count",
+        "supersedes",
+        "what_changed",
+        "derivation_notes",
+        "id_policy",
+        "null_policy",
+        "size_units",
+        "rights_note",
+        "licence",
+        "redirects",
+        "editorial_records",
+        "cross_references"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "dataset_version": {
+          "type": "string"
+        },
+        "generated_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "record_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "supersedes": {
+          "type": "string"
+        },
+        "what_changed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "derivation_notes": {
+          "type": "string"
+        },
+        "id_policy": {
+          "type": "string"
+        },
+        "null_policy": {
+          "type": "string"
+        },
+        "size_units": {
+          "type": "string"
+        },
+        "rights_note": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "redirects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "editorial_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "declaration": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "citation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rights": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "cross_references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "record_ids"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "record_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "monster": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "aliases",
+        "kind",
+        "inclusion_class",
+        "tradition",
+        "origin",
+        "attestation",
+        "appearance",
+        "size",
+        "biomes",
+        "habitat",
+        "abilities",
+        "weaknesses",
+        "behavior",
+        "danger",
+        "uses",
+        "worldbuilding",
+        "related",
+        "examples",
+        "modern_reuse",
+        "source_refs",
+        "batch"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "inclusion_class": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The catalogue's original free-text label, e.g. 'hybrid beast'. Kept for nuance; never filter on it. Filter on kind."
+        },
+        "tradition": {
+          "$ref": "#/$defs/tradition"
+        },
+        "origin": {
+          "type": "object",
+          "required": [
+            "tradition",
+            "culture",
+            "region"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "tradition": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "culture": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "region": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "attestation": {
+          "type": "object",
+          "required": [
+            "summary",
+            "certainty"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "certainty": {
+              "$ref": "#/$defs/certainty"
+            }
+          }
+        },
+        "appearance": {
+          "type": "object",
+          "required": [
+            "summary",
+            "variant_notes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "variant_notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "size": {
+          "type": "object",
+          "required": [
+            "height_m",
+            "length_m",
+            "wingspan_m",
+            "diameter_m",
+            "confidence",
+            "basis",
+            "reported"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "height_m": {
+              "$ref": "#/$defs/rangeOrNull"
+            },
+            "length_m": {
+              "$ref": "#/$defs/rangeOrNull"
+            },
+            "wingspan_m": {
+              "$ref": "#/$defs/rangeOrNull"
+            },
+            "diameter_m": {
+              "$ref": "#/$defs/rangeOrNull"
+            },
+            "confidence": {
+              "$ref": "#/$defs/certainty"
+            },
+            "basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reported": {
+              "type": "boolean",
+              "description": "False when no dimension had a sourced figure and the range is purely editorial."
+            }
+          }
+        },
+        "biomes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/biome"
+          }
+        },
+        "habitat": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Original free-text habitat entries, preserved verbatim."
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weaknesses": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "behavior": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "danger": {
+          "type": "object",
+          "required": [
+            "level",
+            "venomous",
+            "disease_risk",
+            "derived"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "level": {
+              "$ref": "#/$defs/dangerLevel"
+            },
+            "venomous": {
+              "type": "boolean"
+            },
+            "disease_risk": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "derived": {
+              "type": "boolean",
+              "description": "Always true for level: derived by keyword rules from abilities/behavior/appearance, not a source claim."
+            }
+          }
+        },
+        "uses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/monsterUse"
+          }
+        },
+        "worldbuilding": {
+          "type": "object",
+          "required": [
+            "mount",
+            "hazard_to_travel",
+            "fantasy_hook"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mount": {
+              "type": "boolean"
+            },
+            "hazard_to_travel": {
+              "$ref": "#/$defs/travelHazard"
+            },
+            "fantasy_hook": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "related": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "description": "Ids of other records. Bidirectional and every entry resolves."
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Named individuals or subtypes that belong to a species/group record, e.g. Ymir under Jotnar."
+        },
+        "modern_reuse": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "batch": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Original compilation batch, 1-12. Provenance only."
+        }
+      }
+    },
+    "rangeOrNull": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      ]
+    },
+    "kind": {
+      "enum": [
+        "individual",
+        "species",
+        "group",
+        "class"
+      ],
+      "description": "individual = one named being (Medusa, Fenrir). species = a kind of being with many members (dragons, trolls). group = a set treated as one (the Graeae, a kin group). class = a broad, fuzzy category (fairy-kind)."
+    },
+    "tradition": {
+      "enum": [
+        "mesopotamian",
+        "egyptian",
+        "greek",
+        "roman",
+        "norse_germanic",
+        "celtic",
+        "slavic",
+        "baltic_finnic",
+        "basque",
+        "iberian",
+        "french",
+        "italian",
+        "alpine_germanic",
+        "western_european",
+        "persian",
+        "south_asian",
+        "chinese",
+        "japanese",
+        "korean",
+        "southeast_asian",
+        "islamic",
+        "jewish",
+        "christian",
+        "african",
+        "americas",
+        "oceanic",
+        "american_folklore",
+        "cross_cultural",
+        "other"
+      ]
+    },
+    "biome": {
+      "enum": [
+        "settlement",
+        "urban",
+        "agricultural",
+        "temperate_forest",
+        "taiga",
+        "savanna",
+        "desert",
+        "alpine",
+        "montane",
+        "tundra",
+        "river",
+        "wetland",
+        "coastal",
+        "underground",
+        "ruins",
+        "underworld",
+        "otherworld",
+        "sky",
+        "wilderness",
+        "unspecified",
+        "tropical_rainforest",
+        "tropical_seasonal_forest",
+        "temperate_grassland",
+        "semi_desert",
+        "polar_ice",
+        "mangrove"
+      ],
+      "description": "Where it is found. Natural biomes use the same values as the animals dataset; underground/underworld/otherworld/sky/settlement/ruins/wilderness are additions for places that are not physical terrain. An unused biome may appear with count 0."
+    },
+    "dangerLevel": {
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high",
+        "extreme"
+      ]
+    },
+    "travelHazard": {
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high"
+      ]
+    },
+    "certainty": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "indeterminate"
+      ]
+    },
+    "monsterUse": {
+      "enum": [
+        "threat",
+        "guardian",
+        "treasure_guard",
+        "war_beast",
+        "mount",
+        "familiar",
+        "messenger",
+        "oracle",
+        "omen",
+        "death_herald",
+        "trickster",
+        "tempter",
+        "punishment",
+        "plague",
+        "weather",
+        "fertility",
+        "healing",
+        "wealth_giver",
+        "source_of_power",
+        "test",
+        "scavenger"
+      ],
+      "description": "What the entity DOES in a story. Not comparable with the animals `use` enum, which describes what people do with the animal."
+    }
+  }
+}

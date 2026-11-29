@@ -1,0 +1,516 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jamesb040/World-Dataset-Collection/datasets/animals/animals.schema.json",
+  "title": "Worldbuilder Animals Dataset",
+  "description": "One record per species. Flat, nullable, mechanical: what lives where, how dangerous it is, and what a culture gets from it. Companion to the scholarly monsters_data.json catalogue.",
+  "type": "object",
+  "required": [
+    "_meta",
+    "animals"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "_meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "animals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/animal"
+      }
+    }
+  },
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "schema_version",
+        "dataset_version",
+        "generated_on",
+        "record_count",
+        "id_policy",
+        "null_policy",
+        "licence"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+        },
+        "dataset_version": {
+          "type": "string"
+        },
+        "generated_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "record_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "id_policy": {
+          "type": "string"
+        },
+        "null_policy": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "companion_dataset": {
+          "type": "string"
+        },
+        "caution": {
+          "type": "string"
+        }
+      }
+    },
+    "animal": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "scientific_name",
+        "aliases",
+        "taxonomy",
+        "size",
+        "biomes",
+        "regions",
+        "habitat_note",
+        "behavior",
+        "diet_note",
+        "danger",
+        "uses",
+        "products",
+        "domestication",
+        "conservation",
+        "extinct",
+        "worldbuilding",
+        "similar_species",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+          "description": "Stable slug, primary key. Snake_case, ASCII, immutable."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scientific_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "Folk, regional or trade names useful for text generation."
+        },
+        "taxonomy": {
+          "type": "object",
+          "required": [
+            "class",
+            "order",
+            "family",
+            "diet"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "$ref": "#/$defs/animalClass"
+            },
+            "order": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "family": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "diet": {
+              "$ref": "#/$defs/diet"
+            }
+          }
+        },
+        "size": {
+          "type": "object",
+          "required": [
+            "length_cm",
+            "mass_kg",
+            "shoulder_cm"
+          ],
+          "additionalProperties": false,
+          "description": "All metric. null means honestly unknown or wildly variable; ranges are [typical_min, typical_max].",
+          "properties": {
+            "length_cm": {
+              "$ref": "#/$defs/rangeOrNull"
+            },
+            "mass_kg": {
+              "$ref": "#/$defs/rangeOrNull"
+            },
+            "shoulder_cm": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "Typical shoulder height; null for animals without meaningful height (fish, snakes, invertebrates)."
+            }
+          }
+        },
+        "biomes": {
+          "$ref": "#/$defs/biomeList"
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Human-readable regions, not coordinates."
+        },
+        "habitat_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "behavior": {
+          "type": "string",
+          "minLength": 1
+        },
+        "diet_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "danger": {
+          "type": "object",
+          "required": [
+            "level",
+            "to_humans",
+            "venomous",
+            "disease_risk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "level": {
+              "$ref": "#/$defs/dangerLevel"
+            },
+            "to_humans": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "venomous": {
+              "type": "boolean",
+              "description": "True only for organisms that inject venom. Poisonous-on-contact animals are false and explained in to_humans/notes."
+            },
+            "disease_risk": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "uses": {
+          "$ref": "#/$defs/useList"
+        },
+        "products": {
+          "$ref": "#/$defs/productList"
+        },
+        "domestication": {
+          "$ref": "#/$defs/domestication"
+        },
+        "conservation": {
+          "$ref": "#/$defs/conservation"
+        },
+        "extinct": {
+          "type": "boolean",
+          "description": "True for species with no living population anywhere."
+        },
+        "worldbuilding": {
+          "type": "object",
+          "required": [
+            "mount",
+            "pack_animal",
+            "livestock",
+            "pet",
+            "hazard_to_travel",
+            "fantasy_hook"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mount": {
+              "type": "boolean"
+            },
+            "pack_animal": {
+              "type": "boolean"
+            },
+            "livestock": {
+              "type": "boolean"
+            },
+            "pet": {
+              "type": "boolean"
+            },
+            "hazard_to_travel": {
+              "$ref": "#/$defs/travelHazard"
+            },
+            "fantasy_hook": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "similar_species": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/refId"
+          },
+          "description": "IDs of other records in this dataset. Every entry must resolve."
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "refId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+      "description": "Must match an id in this dataset (checked by the validator, not expressible in JSON Schema)."
+    },
+    "rangeOrNull": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "description": "[typical_min, typical_max]"
+        }
+      ]
+    },
+    "animalClass": {
+      "enum": [
+        "mammal",
+        "bird",
+        "reptile",
+        "amphibian",
+        "fish",
+        "arthropod",
+        "mollusc",
+        "other_invertebrate"
+      ]
+    },
+    "diet": {
+      "enum": [
+        "carnivore",
+        "herbivore",
+        "omnivore",
+        "insectivore",
+        "scavenger",
+        "parasite",
+        "filter_feeder"
+      ]
+    },
+    "dangerLevel": {
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high",
+        "extreme"
+      ]
+    },
+    "travelHazard": {
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high"
+      ]
+    },
+    "domestication": {
+      "enum": [
+        "wild",
+        "semi_domesticated",
+        "domesticated",
+        "feral"
+      ]
+    },
+    "conservation": {
+      "enum": [
+        "least_concern",
+        "near_threatened",
+        "vulnerable",
+        "endangered",
+        "critically_endangered",
+        "extinct_in_wild",
+        "extinct",
+        "data_deficient",
+        "not_evaluated"
+      ]
+    },
+    "biome": {
+      "enum": [
+        "tropical_rainforest",
+        "tropical_seasonal_forest",
+        "temperate_forest",
+        "taiga",
+        "savanna",
+        "temperate_grassland",
+        "semi_desert",
+        "desert",
+        "tundra",
+        "alpine",
+        "montane",
+        "polar_ice",
+        "wetland",
+        "river",
+        "coastal",
+        "mangrove",
+        "agricultural",
+        "urban"
+      ]
+    },
+    "biomeList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/biome"
+      }
+    },
+    "useList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/animalUse"
+      },
+      "description": "What the animal does for people. Empty array when nothing."
+    },
+    "product": {
+      "enum": [
+        "meat",
+        "hide",
+        "skin",
+        "leather",
+        "fur",
+        "wool",
+        "hair",
+        "tail_hair",
+        "horn",
+        "antler",
+        "bone",
+        "teeth",
+        "claws",
+        "ivory",
+        "scales",
+        "shell",
+        "feathers",
+        "down",
+        "eggs",
+        "eggshell",
+        "milk",
+        "dung",
+        "guano",
+        "gall",
+        "blubber",
+        "oil",
+        "venom",
+        "toxin",
+        "hirudin",
+        "castoreum",
+        "honey",
+        "wax",
+        "propolis",
+        "silk",
+        "fibre",
+        "fins",
+        "gills",
+        "roe",
+        "blood",
+        "specimen",
+        "medicine"
+      ]
+    },
+    "productList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/product"
+      },
+      "description": "Physical materials obtained from the animal. Empty array when none."
+    },
+    "animalUse": {
+      "enum": [
+        "food",
+        "hide",
+        "fibre",
+        "fuel",
+        "medicine",
+        "trade",
+        "trophy",
+        "ceremony",
+        "heraldry",
+        "divination",
+        "sacrifice",
+        "companion",
+        "pet",
+        "guarding",
+        "herding",
+        "hunting",
+        "falconry",
+        "sport",
+        "tourism",
+        "research",
+        "bait",
+        "pest_control",
+        "pollination",
+        "agriculture",
+        "ploughing",
+        "transport",
+        "labour",
+        "messenger",
+        "war",
+        "diplomacy",
+        "bounty",
+        "building",
+        "fertiliser"
+      ],
+      "description": "What people DO with the animal (roles). Not comparable with the monsters `use` enum, which describes narrative function."
+    }
+  }
+}
