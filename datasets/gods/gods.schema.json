@@ -1,0 +1,602 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jamesb040/World-Dataset-Collection/datasets/gods/gods.schema.json",
+  "title": "Worldbuilder Pantheon Dataset",
+  "description": "One record per deity. Designed to ingest a flat CSV export (name, pantheon, domain, description) and normalise it into filterable enums, while leaving room for fields a richer source can fill. Query surface matches datasets/animals and datasets/monsters: tradition, domains, danger, worldbuilding.",
+  "type": "object",
+  "required": [
+    "_meta",
+    "gods"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "_meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "gods": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/god"
+      }
+    }
+  },
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "schema_version",
+        "dataset_version",
+        "generated_on",
+        "record_count",
+        "source",
+        "id_policy",
+        "null_policy",
+        "ingest_notes",
+        "licence"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "dataset_version": {
+          "type": "string"
+        },
+        "generated_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "record_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "title",
+            "url"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "retrieved_on": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "retrieval_method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "id_policy": {
+          "type": "string"
+        },
+        "null_policy": {
+          "type": "string"
+        },
+        "ingest_notes": {
+          "type": "string"
+        },
+        "coverage_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "licence": {
+          "type": "string"
+        },
+        "tradition_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "domain_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "god": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "aliases",
+        "tradition",
+        "pantheon",
+        "culture_group",
+        "rank",
+        "gender",
+        "disposition",
+        "domains",
+        "domain_raw",
+        "abode",
+        "symbols",
+        "sacred_animals",
+        "implements",
+        "description",
+        "worship",
+        "relations",
+        "danger",
+        "worldbuilding",
+        "type",
+        "sr_no"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+          "description": "Stable slug, primary key: <tradition>_<name>, e.g. greek_zeus, norse_odin, aztec_huitzilopochtli."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "description": "Alternate spellings, Roman equivalents, transliterations."
+        },
+        "tradition": {
+          "$ref": "#/$defs/tradition"
+        },
+        "pantheon": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The source's own grouping string, verbatim (e.g. 'Greek', 'Norse', 'Aztec'). Never filter on this; filter on tradition."
+        },
+        "rank": {
+          "$ref": "#/$defs/rank"
+        },
+        "gender": {
+          "$ref": "#/$defs/gender"
+        },
+        "disposition": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/disposition"
+            }
+          ],
+          "description": "Attitude to mortals, as far as the source supports. Unknown is honest, not a gap."
+        },
+        "domains": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/domain"
+          },
+          "description": "What the deity governs. The core filter for worldbuilders: 'give me a sea god for this port city'."
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Iconography: thunderbolt, owl, trident, ankh."
+        },
+        "sacred_animals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Animals sacred to the deity. Where a name matches a record in datasets/animals, join on that record."
+        },
+        "implements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Weapons and tools: spear, hammer, bow, scales."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "worship": {
+          "type": "object",
+          "required": [
+            "temples",
+            "festivals",
+            "texts",
+            "cult_raw"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "temples": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Named shrines, sanctuaries and cult places."
+            },
+            "festivals": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Named festivals, games and rites."
+            },
+            "texts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Works and hymns only: Theogony, Rigveda, Book of the Dead."
+            },
+            "cult_raw": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "The cult column split on ';' verbatim. temples/festivals/texts are keyword-sorted subsets of this; nothing is lost."
+            }
+          }
+        },
+        "relations": {
+          "type": "object",
+          "required": [
+            "consort_of",
+            "parent_of",
+            "child_of",
+            "sibling_of",
+            "parent_types"
+          ],
+          "additionalProperties": false,
+          "description": "Arrays of god ids in this dataset. Every entry must resolve; checked by the validator, not expressible in JSON Schema.",
+          "properties": {
+            "consort_of": {
+              "$ref": "#/$defs/refList"
+            },
+            "parent_of": {
+              "$ref": "#/$defs/refList"
+            },
+            "child_of": {
+              "$ref": "#/$defs/refList"
+            },
+            "sibling_of": {
+              "$ref": "#/$defs/refList"
+            },
+            "parent_types": {
+              "type": "object",
+              "required": [
+                "father",
+                "mother"
+              ],
+              "additionalProperties": false,
+              "description": "The source's own classification of each parent's kind, verbatim: 'Primordial', 'Mortal'.",
+              "properties": {
+                "father": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "mother": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "danger": {
+          "type": "object",
+          "required": [
+            "level",
+            "derived"
+          ],
+          "additionalProperties": false,
+          "description": "How dangerous an encounter is. Same shape as the monsters dataset so one script reads both.",
+          "properties": {
+            "level": {
+              "$ref": "#/$defs/dangerLevel"
+            },
+            "derived": {
+              "type": "boolean",
+              "description": "True when level came from keyword rules over the source text rather than an explicit source claim."
+            }
+          }
+        },
+        "worldbuilding": {
+          "type": "object",
+          "required": [
+            "patronage",
+            "hazard_to_travel"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "patronage": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/patronage"
+              },
+              "description": "Who would plausibly worship this deity by trade or station."
+            },
+            "hazard_to_travel": {
+              "$ref": "#/$defs/travelHazard"
+            }
+          }
+        },
+        "culture_group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The source's own macro-grouping, verbatim (e.g. 'Classical Europe - Hellenic'). This is what tradition is derived from, kept so the mapping is auditable."
+        },
+        "abode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where the deity dwells, verbatim from the source: 'Deepest Underworld', 'Mount Olympus'."
+        },
+        "domain_raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The source's domain cell, verbatim. Every normalised value in domains comes from this, so an unmapped sphere stays visible and searchable instead of vanishing."
+        },
+        "type": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "description": "The source's own type cell, verbatim (577 distinct values, e.g. \"Sea Goddess\", \"Orisha\"). rank is derived from this; never filter on it."
+        },
+        "sr_no": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "description": "The source CSV row number, verbatim (the source column is literally 'sr_no'). The audit key back to the export."
+        }
+      }
+    },
+    "refList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+      }
+    },
+    "tradition": {
+      "enum": [
+        "mesopotamian",
+        "egyptian",
+        "greek",
+        "roman",
+        "norse_germanic",
+        "celtic",
+        "slavic",
+        "baltic_finnic",
+        "basque",
+        "iberian",
+        "french",
+        "italian",
+        "alpine_germanic",
+        "western_european",
+        "persian",
+        "south_asian",
+        "chinese",
+        "japanese",
+        "korean",
+        "southeast_asian",
+        "islamic",
+        "jewish",
+        "christian",
+        "african",
+        "americas",
+        "oceanic",
+        "american_folklore",
+        "cross_cultural",
+        "fictional",
+        "other"
+      ],
+      "description": "Same list as datasets/monsters so both files join cleanly, plus 'fictional' for invented pantheons and 'other'."
+    },
+    "rank": {
+      "enum": [
+        "primordial",
+        "titan",
+        "deity",
+        "demigod",
+        "spirit",
+        "hero",
+        "personification",
+        "demon",
+        "unknown"
+      ]
+    },
+    "gender": {
+      "enum": [
+        "feminine",
+        "masculine",
+        "nonbinary",
+        "group",
+        "both",
+        "none",
+        "unknown"
+      ]
+    },
+    "disposition": {
+      "enum": [
+        "benevolent",
+        "neutral",
+        "capricious",
+        "malevolent",
+        "unknown"
+      ]
+    },
+    "domain": {
+      "enum": [
+        "sky",
+        "sun",
+        "moon",
+        "stars",
+        "storm",
+        "rain",
+        "wind",
+        "fire",
+        "earth",
+        "sea",
+        "rivers",
+        "freshwater",
+        "underworld",
+        "death",
+        "afterlife",
+        "fate",
+        "time",
+        "war",
+        "victory",
+        "hunt",
+        "harvest",
+        "agriculture",
+        "livestock",
+        "fertility",
+        "birth",
+        "healing",
+        "plague",
+        "love",
+        "beauty",
+        "marriage",
+        "wisdom",
+        "knowledge",
+        "writing",
+        "crafts",
+        "metalwork",
+        "trade",
+        "travel",
+        "roads",
+        "messengers",
+        "law",
+        "justice",
+        "oaths",
+        "kingship",
+        "wealth",
+        "mining",
+        "music",
+        "dance",
+        "wine",
+        "intoxication",
+        "festivity",
+        "dreams",
+        "prophecy",
+        "magic",
+        "trickery",
+        "thieves",
+        "chaos",
+        "protection",
+        "household",
+        "thresholds",
+        "boundaries",
+        "wilderness",
+        "mountains",
+        "volcanoes",
+        "forests",
+        "animals",
+        "birds",
+        "serpents",
+        "insects",
+        "moon_phases",
+        "creation",
+        "destruction",
+        "light",
+        "darkness",
+        "poetry",
+        "archery",
+        "fortune",
+        "sacrifice",
+        "truth",
+        "evil",
+        "islands",
+        "seasons",
+        "fame",
+        "monstrosity",
+        "strife",
+        "water",
+        "ancestry",
+        "power"
+      ],
+      "description": "Physical and conceptual spheres of influence. Deliberately broad enough to absorb a 2200-row CSV without inventing new values per row."
+    },
+    "patronage": {
+      "enum": [
+        "farmers",
+        "herders",
+        "fishers",
+        "sailors",
+        "merchants",
+        "craftspeople",
+        "smiths",
+        "miners",
+        "soldiers",
+        "hunters",
+        "rulers",
+        "priests",
+        "scholars",
+        "healers",
+        "midwives",
+        "travelers",
+        "thieves",
+        "performers",
+        "athletes",
+        "outcasts"
+      ]
+    },
+    "dangerLevel": {
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high",
+        "extreme",
+        "unknown"
+      ],
+      "description": "unknown is deliberate. A thin CSV row must not be forced into a guess; the other datasets omit it because every record there had text to judge."
+    },
+    "travelHazard": {
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high"
+      ]
+    }
+  }
+}
